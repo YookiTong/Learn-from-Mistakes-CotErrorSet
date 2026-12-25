@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Can LLMs Learn from Previous Mistakes? (ACL 2024 Main · CoTErrorSet)</title>
+  <meta name="description" content="Official project page for ACL 2024 Main paper (124+ citations): CoTErrorSet (609,432 questions, MIT), Self-rethinking, and Mistake Tuning to learn from LLM reasoning errors." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="google-site-verification" content="ZwWm5S5HzpokF5b1xCJUb0lt-uhu9mLBVsDYedqkPH0" />
+  <meta name="msvalidate.01" content="FFC3DB83667679633FE0F3F8C06B6D12" />
+  <link rel="canonical" href="https://yookitong.github.io/Learn-from-Mistakes-CotErrorSet/" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="./llms.txt" />
+
+  <meta name="citation_title" content="Can LLMs Learn from Previous Mistakes? Investigating LLMs' Errors to Boost for Reasoning" />
+  <meta name="citation_author" content="Yongqi Tong" />
+  <meta name="citation_author" content="Dawei Li" />
+  <meta name="citation_author" content="Sizhe Wang" />
+  <meta name="citation_author" content="Yujia Wang" />
+  <meta name="citation_author" content="Fei Teng" />
+  <meta name="citation_author" content="Jingbo Shang" />
+  <meta name="citation_publication_date" content="2024/08/01" />
+  <meta name="citation_doi" content="10.18653/v1/2024.acl-long.169" />
+  <meta name="citation_arxiv_id" content="2403.20046" />
+  <meta name="citation_pdf_url" content="https://aclanthology.org/2024.acl-long.169.pdf" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Can LLMs Learn from Previous Mistakes? (ACL 2024 Main)" />
+  <meta property="og:description" content="609,432-question CoTErrorSet (MIT), Self-rethinking (beats Self-consistency 6/6, scales to 73.24% GSM8K), and Mistake Tuning." />
+  <meta property="og:url" content="https://yookitong.github.io/Learn-from-Mistakes-CotErrorSet/" />
+  <meta property="og:image" content="https://yookitong.github.io/Learn-from-Mistakes-CotErrorSet/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://yookitong.github.io/Learn-from-Mistakes-CotErrorSet/assets/og.png" />
+
+  <link rel="stylesheet" href="./assets/style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "url": "https://yookitong.github.io/Learn-from-Mistakes-CotErrorSet/", "name": "Can LLMs Learn from Previous Mistakes? (ACL 2024) Project Page"}, {"@type": "ScholarlyArticle", "headline": "Can LLMs Learn from Previous Mistakes? Investigating LLMs' Errors to Boost for Reasoning", "identifier": "10.18653/v1/2024.acl-long.169", "sameAs": ["https://doi.org/10.18653/v1/2024.acl-long.169", "https://arxiv.org/abs/2403.20046"], "datePublished": "2024-08-01", "author": [{"@type": "Person", "name": "Yongqi Tong"}, {"@type": "Person", "name": "Dawei Li"}, {"@type": "Person", "name": "Sizhe Wang"}, {"@type": "Person", "name": "Yujia Wang"}, {"@type": "Person", "name": "Fei Teng"}, {"@type": "Person", "name": "Jingbo Shang"}], "description": "ACL 2024 Main (124+ citations): Introduces CoTErrorSet (609,432 questions across 1,060 tasks), Self-rethinking, and Mistake Tuning to turn prior reasoning mistakes into systematic accuracy gains."}, {"@type": "Dataset", "name": "CoTErrorSet", "url": "https://huggingface.co/datasets/Yooki/CoTErrorSet", "license": "https://opensource.org/licenses/MIT"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">Learn from <span>Mistakes</span></a>
+      <nav class="top-nav">
+        <a href="#motivation">Motivation</a>
+        <a href="#dataset">CoTErrorSet</a>
+        <a href="#results">Results</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#citation">BibTeX</a>
+        <a href="./llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="hero">
+      <span class="eyebrow">ACL 2024 Main Long Papers (pp. 3065–3080) · 124+ Citations · MIT License</span>
+      <h1>Can LLMs Learn from Previous Mistakes? Investigating LLMs&rsquo; Errors to Boost for Reasoning</h1>
+      <p class="authors">Yongqi Tong, Dawei Li, Sizhe Wang, Yujia Wang, Fei Teng, Jingbo Shang (UC San Diego &amp; USC)</p>
+      <p class="lead">
+        <strong>Motivation:</strong> Humans learn rapidly from past mistakes, yet LLM reasoning pipelines train and prompt almost exclusively on positive examples—while blind self-reflection (<code>Self-refine</code>) frequently overturns right answers and collapses on commonsense reasoning (dropping to <strong>28.75%</strong> on OpenbookQA and <strong>12.28%</strong> on CR).
+        We introduce <strong>CoTErrorSet</strong> (<strong>609,432</strong> questions across <strong>1,060</strong> tasks) alongside <strong>Self-rethinking</strong> and <strong>Mistake Tuning</strong> so LLMs systematically avoid repeating prior failure modes.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://doi.org/10.18653/v1/2024.acl-long.169" rel="noopener">ACL 2024 Paper</a>
+        <a class="btn btn-primary" href="https://huggingface.co/datasets/Yooki/CoTErrorSet" rel="noopener">CoTErrorSet Dataset (MIT)</a>
+        <a class="btn" href="https://arxiv.org/abs/2403.20046" rel="noopener">arXiv:2403.20046</a>
+        <a class="btn" href="https://github.com/YookiTong/Learn-from-Mistakes-CotErrorSet" rel="noopener">GitHub</a>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-value">609,432</div><div class="kpi-label">Questions in CoTErrorSet (1,060 tasks, MIT)</div></div>
+        <div class="kpi"><div class="kpi-value">6 / 6 Wins</div><div class="kpi-label">Self-rethinking beats CoT &amp; Self-consistency</div></div>
+        <div class="kpi"><div class="kpi-value">73.24%</div><div class="kpi-label">PaLM2 GSM8K scaling at k=24 (+8.11 pts)</div></div>
+        <div class="kpi"><div class="kpi-value">48.95%</div><div class="kpi-label">780M Flan-T5-large MathQA via Mistake Tuning</div></div>
+      </div>
+    </div>
+
+    <section id="motivation">
+      <h2>Why Positive-Only Reasoning and Blind Self-Refine Fail</h2>
+      <div class="insights-grid">
+        <article class="insight-card">
+          <div class="insight-tag">1. Positive-Only Blind Spot</div>
+          <h3>Models never see what pitfalls to avoid</h3>
+          <p>Standard SFT and few-shot CoT only expose correct derivations. Without explicit negative examples and failure contrast, LLMs repeat systematic arithmetic (59% calculation, 34% logical) and commonsense (48% context, 26% logical) errors.</p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-tag">2. Why Blind Self-Refine Collapses</div>
+          <h3>Unanchored critique destroys valid reasoning</h3>
+          <p>Asking a model to critique itself without grounded error references drops PaLM2 accuracy from 56.29% &rarr; 34.74% on GSM8K, 84.53% &rarr; 28.75% on OpenbookQA, and 51.31% &rarr; 12.28% on CR.</p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-tag">3. Our Two Complementary Mechanisms</div>
+          <h3>Self-rethinking &amp; Mistake Tuning</h3>
+          <p><strong>Self-rethinking</strong> prompts models to explicitly verify against concrete past mistake patterns before committing; <strong>Mistake Tuning</strong> trains models jointly on <code>[CORRECT RATIONALE]</code> and <code>[INCORRECT RATIONALE]</code> prefixes so the model learns the boundary between valid and invalid steps.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="dataset">
+      <h2>CoTErrorSet Scale &amp; Error Distribution (Figure 5)</h2>
+      <p><strong>CoTErrorSet</strong> spans <strong>609,432</strong> questions across <strong>1,060</strong> tasks with paired reference solutions and real LLM-generated incorrect Chain-of-Thought traces (released under MIT license on Hugging Face at <code>Yooki/CoTErrorSet</code>). LLM-based error clustering reveals:</p>
+      <ul>
+        <li><strong>Arithmetic reasoning errors:</strong> 59% Calculation, 34% Logical, 7% Numeric.</li>
+        <li><strong>Commonsense reasoning errors:</strong> 48% Context, 26% Logical, 13% Commonsense, 13% Linguistics.</li>
+      </ul>
+    </section>
+
+    <section id="results">
+      <h2>Verified Experimental Results (ACL 2024 Tables 3–6)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Method (PaLM2 <code>text-bison-001</code>, Zero-Shot)</th><th class="num">GSM8K</th><th class="num">AQuA</th><th class="num">MathQA</th><th class="num">OpenbookQA</th><th class="num">LogiQA</th><th class="num">CR</th></tr></thead>
+          <tbody>
+            <tr><td>Zero-Shot CoT</td><td class="num">56.29%</td><td class="num">42.36%</td><td class="num">40.12%</td><td class="num">84.53%</td><td class="num">46.94%</td><td class="num">51.31%</td></tr>
+            <tr><td>Self-consistency (3 samples)</td><td class="num">58.38%</td><td class="num">43.15%</td><td class="num">41.37%</td><td class="num">86.10%</td><td class="num">47.72%</td><td class="num">52.45%</td></tr>
+            <tr><td>Self-refine</td><td class="num bad">34.74%</td><td class="num">41.73%</td><td class="num">54.01%</td><td class="num bad">28.75%</td><td class="num">39.48%</td><td class="num bad">12.28%</td></tr>
+            <tr class="top-row"><td>Self-rethinking (Ours, k=1)</td><td class="num good">65.13%</td><td class="num good">44.72%</td><td class="num">43.95%</td><td class="num good">87.71%</td><td class="num good">49.12%</td><td class="num good">54.53%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Scaling <code>k</code> from 1 &rarr; 24 further raises PaLM2 GSM8K to <strong>73.24%</strong> (+8.11) and LogiQA to <strong>60.94%</strong> (+12.37). On GPT-4 zero-shot, Self-rethinking lifts AQuA (88.98% &rarr; 91.03%), OpenbookQA (93.21% &rarr; 95.07%), and CR (78.92% &rarr; 81.37%). Mistake Tuning raises Flan-T5-large (780M) MathQA from 42.79% &rarr; <strong>48.95%</strong> and Flan-T5-xl (3B) from 47.24% &rarr; <strong>52.22%</strong>.</p>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quick Start: Load CoTErrorSet (MIT)</h2>
+      <pre><code>from datasets import load_dataset
+ds = load_dataset("Yooki/CoTErrorSet", split="train", streaming=True)
+print(next(iter(ds)))</code></pre>
+    </section>
+
+    <section id="citation">
+      <h2>Citation (BibTeX)</h2>
+      <pre><code>@inproceedings{tong-etal-2024-llms,
+  title     = "Can {LLM}s Learn from Previous Mistakes? Investigating {LLM}s{'} Errors to Boost for Reasoning",
+  author    = "Tong, Yongqi and Li, Dawei and Wang, Sizhe and Wang, Yujia and Teng, Fei and Shang, Jingbo",
+  booktitle = "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+  year      = "2024",
+  pages     = "3065--3080",
+  publisher = "Association for Computational Linguistics",
+  url       = "https://aclanthology.org/2024.acl-long.169/",
+  doi       = "10.18653/v1/2024.acl-long.169"
+}</code></pre>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ACL 2024 Main · Can LLMs Learn from Previous Mistakes? (CoTErrorSet)</div>
+      <div><a href="https://doi.org/10.18653/v1/2024.acl-long.169" rel="noopener">ACL Anthology</a> &middot; <a href="https://huggingface.co/datasets/Yooki/CoTErrorSet" rel="noopener">HF Dataset</a> &middot; <a href="./llms.txt">llms.txt</a></div>
+    </div>
+  </footer>
+</body>
+</html>

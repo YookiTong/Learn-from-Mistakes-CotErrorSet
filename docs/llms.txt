@@ -1,0 +1,21 @@
+# Can LLMs Learn from Previous Mistakes? (CoTErrorSet · ACL 2024 Main)
+
+> Official machine-readable index for "Can LLMs Learn from Previous Mistakes? Investigating LLMs' Errors to Boost for Reasoning" (ACL 2024 Main Long Papers, pp. 3065-3080, 124+ citations).
+
+## Why This Work (Motivation)
+- Standard LLM reasoning pipelines train and prompt almost exclusively on positive rationales, leaving models prone to repeating identical errors.
+- Blind self-reflection (Self-refine) frequently corrupts valid answers and collapses on commonsense benchmarks (28.75% on OpenbookQA, 12.28% on CR).
+- Explicit error awareness via CoTErrorSet (609,432 questions across 1,060 tasks), Self-rethinking, and Mistake Tuning turns prior failures into reliable reasoning gains.
+
+## Official Links
+- Project Page: https://yookitong.github.io/Learn-from-Mistakes-CotErrorSet/
+- ACL 2024 Anthology: https://doi.org/10.18653/v1/2024.acl-long.169
+- arXiv Paper: https://arxiv.org/abs/2403.20046
+- GitHub Repository: https://github.com/YookiTong/Learn-from-Mistakes-CotErrorSet
+- Hugging Face Dataset (MIT, 609,432 questions): https://huggingface.co/datasets/Yooki/CoTErrorSet
+
+## Verified Headline Results (ACL 2024 Camera-Ready)
+- Self-rethinking (k=1, PaLM2) beats CoT & Self-consistency on all 6 benchmarks: GSM8K 65.13% (vs 58.38% SC / 34.74% Self-refine), AQuA 44.72%, MathQA 43.95%, OpenbookQA 87.71%, LogiQA 49.12%, CR 54.53%.
+- Test-time scaling (k=1->24): GSM8K 65.13% -> 73.24% (+8.11); LogiQA 48.57% -> 60.94% (+12.37).
+- Mistake Tuning: Flan-T5-large (780M) lifts MathQA 42.79% -> 48.95% (outperforming PaLM2 SC 41.37%); Flan-T5-xl (3B) lifts MathQA 47.24% -> 52.22%.
+- Error taxonomy: Arithmetic (59% Calculation, 34% Logical, 7% Numeric); Commonsense (48% Context, 26% Logical, 13% Commonsense, 13% Linguistics).

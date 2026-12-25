@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use CoTErrorSet or this work in your research, please cite our ACL 2024 paper."
+title: "Can LLMs Learn from Previous Mistakes? Investigating LLMs' Errors to Boost for Reasoning"
+type: dataset
+license: MIT
+repository-code: "https://github.com/YookiTong/Learn-from-Mistakes-CotErrorSet"
+url: "https://yookitong.github.io/Learn-from-Mistakes-CotErrorSet/"
+authors:
+  - family-names: Tong
+    given-names: Yongqi
+  - family-names: Li
+    given-names: Dawei
+  - family-names: Wang
+    given-names: Sizhe
+  - family-names: Wang
+    given-names: Yujia
+  - family-names: Teng
+    given-names: Fei
+  - family-names: Shang
+    given-names: Jingbo
+preferred-citation:
+  type: conference-paper
+  title: "Can LLMs Learn from Previous Mistakes? Investigating LLMs' Errors to Boost for Reasoning"
+  authors:
+    - family-names: Tong
+      given-names: Yongqi
+    - family-names: Li
+      given-names: Dawei
+    - family-names: Wang
+      given-names: Sizhe
+    - family-names: Wang
+      given-names: Yujia
+    - family-names: Teng
+      given-names: Fei
+    - family-names: Shang
+      given-names: Jingbo
+  year: 2024
+  doi: "10.18653/v1/2024.acl-long.169"
+  url: "https://aclanthology.org/2024.acl-long.169/"
